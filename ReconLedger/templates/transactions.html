@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">LEDGER</p><h1>Transactions</h1><p class="muted">Search and review imported financial records.</p></div><a class="btn primary" href="{{ url_for('transactions.import_data') }}">Import file</a></section>
+<form class="toolbar"><input name="search" value="{{ search }}" placeholder="Search reference or description"><button class="btn">Search</button></form>
+<section class="panel table-wrap"><table><thead><tr><th>ID</th><th>Reference</th><th>Date</th><th>Amount</th><th>Currency</th><th>Source</th><th>Description</th></tr></thead><tbody>
+{% for r in transactions %}<tr><td>{{ r[0] }}</td><td class="mono">{{ r[1] or '—' }}</td><td>{{ r[2] }}</td><td>{{ "%.2f"|format(r[3]) }}</td><td>{{ r[4] }}</td><td>{{ r[6] }}</td><td>{{ r[5] or '—' }}</td></tr>{% else %}<tr><td colspan="7" class="empty">No transactions found.</td></tr>{% endfor %}
+</tbody></table></section>{% endblock %}

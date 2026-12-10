@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">DATA INGESTION</p><h1>Import transactions</h1><p class="muted">Upload a bank, gateway or internal ledger file.</p></div></section>
+<section class="panel form-panel"><form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Data source</label><select name="source_id" required><option value="">Select a source</option>{% for s in sources %}<option value="{{ s[0] }}">{{ s[1] }}</option>{% endfor %}</select>
+{% if not sources %}<p class="notice">No data sources exist yet. Add them in pgAdmin using the setup SQL in README.md.</p>{% endif %}
+<label>CSV or Excel file</label><input type="file" name="file" accept=".csv,.xlsx" required>
+<div class="hint">Required columns: transaction_date, amount, currency. Optional: source_transaction_id, description.</div>
+<button class="btn primary" {% if not sources %}disabled{% endif %}>Validate and import</button></form></section>{% endblock %}

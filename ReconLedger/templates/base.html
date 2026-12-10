@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ReconLedger{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">R</span><span><b>ReconLedger</b><small>FINANCIAL OPERATIONS</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<a href="{{ url_for('dashboard') }}">Overview</a>
+<a href="{{ url_for('transactions.transactions') }}">Transactions</a>
+<a href="{{ url_for('transactions.import_data') }}">Import data</a>
+<a href="{{ url_for('transactions.import_history') }}">Import history</a>
+<a href="{{ url_for('reconciliation.reconciliation_home') }}">Reconciliation</a>
+<a href="{{ url_for('reconciliation.matched_records') }}">Matched records</a>
+<a href="{{ url_for('reconciliation.unmatched_records') }}">Unmatched records</a>
+<a href="{{ url_for('reconciliation.duplicate_records') }}">Duplicate records</a>
+<a href="{{ url_for('exceptions.exceptions_list') }}">Exceptions</a>
+<a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+<div class="nav-label">MANAGEMENT</div>
+<a href="{{ url_for('audit.audit_logs') }}">Audit trail</a>
+<a href="{{ url_for('reports.csv_report') }}">CSV export</a>
+<a href="{{ url_for('reports.pdf_report') }}">PDF report</a>
+<div class="sidebar-user"><b>{{ session.get('full_name') }}</b><small>{{ session.get('role','')|upper }}</small>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout">Sign out</button></form></div>
+</aside>
+<main class="main">
+<header class="topbar"><span>RECONLEDGER / WORKSPACE</span><span class="online">● SYSTEM READY</span></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+</div>
+{% else %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block public_content %}{% endblock %}
+{% endif %}
+</body></html>

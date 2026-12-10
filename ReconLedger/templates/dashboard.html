@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ReconLedger{% endblock %}
+{% block content %}
+<section class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>Good to see you, {{ session.get('full_name') }}.</h1><p class="muted">Monitor transaction activity, matching outcomes and exceptions.</p></div><a class="btn primary" href="{{ url_for('transactions.import_data') }}">＋ Import transactions</a></section>
+<div class="stats">
+<div class="stat"><span>Total transactions</span><strong>{{ total }}</strong><small>Records in ledger</small></div>
+<div class="stat"><span>Matched records</span><strong>{{ matched }}</strong><small>Confirmed pairs</small></div>
+<div class="stat"><span>Open exceptions</span><strong>{{ open_exceptions }}</strong><small>Require attention</small></div>
+<div class="stat"><span>Reconciliation runs</span><strong>{{ runs }}</strong><small>Completed and recorded</small></div>
+</div>
+<div class="grid two">
+<section class="panel"><div class="panel-head"><h2>Workspace shortcuts</h2><span class="tag">QUICK ACCESS</span></div>
+<div class="shortcut-list"><a href="{{ url_for('transactions.transactions') }}">View transaction ledger <span>→</span></a><a href="{{ url_for('transactions.import_history') }}">Review import history <span>→</span></a><a href="{{ url_for('reconciliation.reconciliation_home') }}">Run reconciliation <span>→</span></a><a href="{{ url_for('exceptions.exceptions_list') }}">Investigate exceptions <span>→</span></a></div></section>
+<section class="panel"><div class="panel-head"><h2>Data environment</h2><span class="tag">LIVE COUNTS</span></div><div class="metric-line"><span>Configured data sources</span><b>{{ sources }}</b></div><div class="metric-line"><span>Import batches</span><b>{{ batches }}</b></div><div class="metric-line"><span>Current user role</span><b>{{ session.get('role')|upper }}</b></div><p class="muted tiny">Use separate internal and external sources to run reconciliation.</p></section>
+</div>
+{% endblock %}

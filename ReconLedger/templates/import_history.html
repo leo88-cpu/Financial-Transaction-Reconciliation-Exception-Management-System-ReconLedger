@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">DATA INGESTION</p><h1>Import history</h1><p class="muted">Uploaded files and processing outcomes.</p></div></section>
+<section class="panel table-wrap"><table><thead><tr><th>Batch</th><th>File</th><th>Source</th><th>Imported</th><th>Rejected</th><th>Imported at</th><th>User</th></tr></thead><tbody>
+{% for b in batches %}<tr><td>#{{ b[0] }}</td><td>{{ b[1] }}</td><td>{{ b[2] }}</td><td>{{ b[3] }}</td><td>{{ b[4] }}</td><td>{{ b[5] }}</td><td>{{ b[6] or '—' }}</td></tr>{% else %}<tr><td colspan="7" class="empty">No import batches yet.</td></tr>{% endfor %}
+</tbody></table></section>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">MATCHING ENGINE</p><h1>Reconciliation</h1><p class="muted">Compare two sources using reference, date, amount and currency.</p></div></section>
+<section class="panel form-panel"><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Internal source</label><select name="internal_source" required><option value="">Select internal ledger</option>{% for s in sources %}<option value="{{ s[0] }}">{{ s[1] }} · {{ s[2] }}</option>{% endfor %}</select>
+<label>External source</label><select name="external_source" required><option value="">Select bank or gateway</option>{% for s in sources %}<option value="{{ s[0] }}">{{ s[1] }} · {{ s[2] }}</option>{% endfor %}</select>
+<p class="hint">Only exact amount and currency matches are paired. Unmatched items are recorded as exceptions. Use different source records.</p><button class="btn primary">Run reconciliation</button></form></section>
+<div class="shortcut-list panel"><a href="{{ url_for('reconciliation.matched_records') }}">Matched records →</a><a href="{{ url_for('reconciliation.unmatched_records') }}">Unmatched records →</a><a href="{{ url_for('reconciliation.duplicate_records') }}">Duplicate references →</a></div>{% endblock %}
